@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>3D Maker — Car 01: Ferrari SF-24 (2024)</title>
+    <meta
+      name="description"
+      content="Interactive real-time 3D showroom and automotive CAD editor featuring the 2024 Ferrari SF-24 Formula 1 car with PBR materials, DRS animation, and GLB export."
+    />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="viewport"></canvas>
+
+      <!-- Top Floating Toolbar -->
+      <header class="topbar" id="topbar">
+        <div class="brand-cluster">
+          <div class="brand-badge">01</div>
+          <div class="brand-text">
+            <h1>Ferrari SF-24</h1>
+            <span class="brand-sub">3D MAKER · 2024 F1</span>
+          </div>
+        </div>
+
+        <nav class="tool-group" aria-label="Transform tools">
+          <button class="tool-btn active" data-mode="select" title="Select part (Q)">Select</button>
+          <button class="tool-btn" data-mode="translate" title="Move part (W)">Move</button>
+          <button class="tool-btn" data-mode="rotate" title="Rotate part (E)">Rotate</button>
+          <button class="tool-btn" data-mode="scale" title="Scale part (R)">Scale</button>
+          <div class="bar-sep"></div>
+          <button class="tool-btn" id="btn-focus" title="Focus selected part (F)">Focus</button>
+          <button class="tool-btn" id="btn-reset-view" title="Reset camera view">Reset</button>
+        </nav>
+
+        <div class="action-group">
+          <button class="tool-btn" id="btn-duplicate" title="Duplicate complete car">Duplicate</button>
+          <button class="tool-btn" id="btn-save" title="Save settings locally">Save</button>
+          <button class="tool-btn btn-primary" id="btn-export-glb" title="Export verified GLB model">Export GLB</button>
+        </div>
+      </header>
+
+      <!-- Drawer toggle buttons (mobile & desktop collapse) -->
+      <button class="drawer-toggle left-toggle" id="btn-toggle-left" title="Toggle Scene Hierarchy">Hierarchy</button>
+      <button class="drawer-toggle right-toggle" id="btn-toggle-right" title="Toggle Inspector Panel">Editor</button>
+
+      <!-- Left Panel: Scene Hierarchy -->
+      <aside class="side-panel left-panel" id="left-panel">
+        <div class="panel-header">
+          <span>Scene Hierarchy</span>
+          <span class="count-chip" id="car-count-chip">1 car</span>
+        </div>
+        <div class="panel-scroll" id="hierarchy-container"></div>
+      </aside>
+
+      <!-- Right Panel: Inspector / Material / Animate / Showroom -->
+      <aside class="side-panel right-panel" id="right-panel">
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" data-tab="inspect" role="tab">Inspect</button>
+          <button class="tab-btn" data-tab="material" role="tab">Material</button>
+          <button class="tab-btn" data-tab="animate" role="tab">Animate</button>
+          <button class="tab-btn" data-tab="showroom" role="tab">Studio</button>
+        </div>
+        <div class="panel-scroll">
+          <div class="tab-pane active" id="pane-inspect"></div>
+          <div class="tab-pane" id="pane-material"></div>
+          <div class="tab-pane" id="pane-animate"></div>
+          <div class="tab-pane" id="pane-showroom"></div>
+        </div>
+      </aside>
+
+      <!-- Bottom Camera Preset Strip -->
+      <footer class="camera-bar" id="camera-bar" aria-label="Camera presets"></footer>
+
+      <!-- Toast Feedback -->
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
